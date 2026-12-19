@@ -1,0 +1,51 @@
+[project]
+name = "live-reviewer-agent"
+version = "0.1.0"
+description = "The ready reviewer for live-reviewer: a mid-turn review profile and code-graph context of the changed code."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["code-review-graph==2.4.0.1"]
+
+[project.scripts]
+live-reviewer-context = "live_reviewer_agent.cli:main"
+live-reviewer-exec = "live_reviewer_agent.cli:exec_main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    # The relay the profile is checked against (tests/test_compat.py).
+    "live-reviewer @ git+https://github.com/khodossss/live-reviewer@065d94077d3b80ecb1900e71a9ddc240a21a4879",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "N", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests", "tools"]
+mypy_path = ["src", "tools"]
+
+[[tool.mypy.overrides]]
+module = ["code_review_graph", "code_review_graph.*", "live_reviewer", "live_reviewer.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv.build-backend]
+module-name = "live_reviewer_agent"
