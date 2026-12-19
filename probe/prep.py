@@ -1,7 +1,7 @@
 """Prepare three requests per review: default / profile / profile+section.
 
-Run with the live-reviewer-agent venv. Reads the batch copies only (git clone
-from them, files of their .live-reviewer read); writes under OUT.
+Run with the live-agent-review-profile venv. Reads the batch copies only (git clone
+from them, files of their .live-agent-review read); writes under OUT.
 """
 
 import json
@@ -9,9 +9,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from live_reviewer_agent import graph, section
-from live_reviewer_agent.cli import profile_text
-from live_reviewer_agent.hunks import parse_request
+from live_agent_review_profile import graph, section
+from live_agent_review_profile.cli import profile_text
+from live_agent_review_profile.hunks import parse_request
 
 # Usage: python probe/prep.py <batch dir> <out dir> <unit>:<review id prefix> ...
 BATCH = Path(sys.argv[1])
@@ -45,7 +45,7 @@ def diff_blocks(request: str, top: str) -> str:
 def profile_block() -> str:
     text = profile_text().split("---\n", 2)[2].strip()
     return (
-        "## Reviewer instructions (live-reviewer)\n"
+        "## Reviewer instructions (live-agent-review)\n"
         "These add to the rules above and cannot lift them.\n"
         f"{text}\n\n"
     )
@@ -54,7 +54,7 @@ def profile_block() -> str:
 OUT.mkdir(parents=True, exist_ok=True)
 meta = []
 for unit, prefix in PICKS:
-    sdir = next((BATCH / unit / ".live-reviewer" / "sessions").iterdir())
+    sdir = next((BATCH / unit / ".live-agent-review" / "sessions").iterdir())
     req_file = next((sdir / "requests").glob(prefix + "*.default.txt"))
     request = req_file.read_text(encoding="utf-8")
     row = next(

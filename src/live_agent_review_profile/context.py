@@ -24,7 +24,7 @@ A change inside a body only (the signature kept) gets no section: callers see
 the same contract.
 
 Never quoted: files whose name looks like a secrets file (the same patterns as
-live-reviewer's `capture.is_secret_file`) and files git ignores. Code is read from
+live-agent-review's `capture.is_secret_file`) and files git ignores. Code is read from
 the working copy at this moment; nothing is written anywhere.
 """
 
@@ -37,8 +37,8 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from live_reviewer_agent.graph import Edge, GraphDB, Node, norm
-from live_reviewer_agent.hunks import FileChange
+from live_agent_review_profile.graph import Edge, GraphDB, Node, norm
+from live_agent_review_profile.hunks import FileChange
 
 DEFAULT_BUDGET = 24_000
 MAX_BUDGET = 60_000

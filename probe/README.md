@@ -4,12 +4,12 @@ Recorded review windows are replayed: the same reviewer gets several requests
 for one window.
 
 - `default`: the request the relay saved in debug mode, as is.
-- `profile`: the same request with the `live-reviewer.md` instructions after
+- `profile`: the same request with the `live-agent-review.md` instructions after
   the rules, as the relay's `build_request` puts them.
 - `profile_section`: the same plus the experimental `Affected code` section.
 
 The material is sessions of coding agents on a test TypeScript project (a
-VS Code extension), recorded by live-reviewer. Window ids below are the first
+VS Code extension), recorded by live-agent-review. Window ids below are the first
 characters of review ids.
 
 Scripts:
@@ -67,7 +67,7 @@ Judged findings of the recorded sessions hold no defect outside the diff: of
 changed ranges. So the defect is seeded (`seed.py`): in a task 7 window copy
 a required field is added to a declaration from the section, the caller
 outside the diff is left as is, and the file's diff block is recomputed.
-Requests are rebuilt with the relay's `build_request` (live-reviewer 0.1.0),
+Requests are rebuilt with the relay's `build_request` (live-agent-review 0.1.0),
 the profile parsed by the relay's own code, the section placed after the diff.
 
 | window (seeded) | seed | section, chars |
@@ -123,7 +123,7 @@ such a file cannot be restored. The live reviewer got the diff unredacted;
 the replacement biases the sample towards windows without such lines.
 
 Both variants: Claude sonnet, Read/Grep/Glob, cwd = the window copy, the
-request built by live-reviewer 0.1.0 (`build_request`) from the saved one;
+request built by live-agent-review 0.1.0 (`build_request`) from the saved one;
 the only difference is the profile block. No Affected code section. One call
 per window and variant (30 calls), no failures, copies unchanged.
 

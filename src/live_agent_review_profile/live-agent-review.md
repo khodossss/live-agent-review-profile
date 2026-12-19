@@ -1,7 +1,7 @@
 ---
-name: live-reviewer
+name: live-agent-review
 description: >-
-  Serves Live Reviewer: reviews the working agent's changes in the middle of
+  Serves Live Agent Review: reviews the working agent's changes in the middle of
   its turn. No need to call it as a subagent.
 tools: Read, Grep, Glob
 ---

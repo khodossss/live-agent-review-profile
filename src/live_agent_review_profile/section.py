@@ -19,8 +19,8 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from live_reviewer_agent import graph
-from live_reviewer_agent.context import (
+from live_agent_review_profile import graph
+from live_agent_review_profile.context import (
     DEFAULT_BUDGET,
     HEADER,
     INTRO,
@@ -28,7 +28,7 @@ from live_reviewer_agent.context import (
     Stats,
     build_copy,
 )
-from live_reviewer_agent.hunks import FileChange, parse_diff
+from live_agent_review_profile.hunks import FileChange, parse_diff
 
 DEFAULT_DEADLINE = 20.0
 QUERY_RESERVE = 2.0
@@ -39,7 +39,7 @@ class CopyInput:
     top: Path
     files: list[Path] = field(default_factory=list)
     base: str | None = None
-    # Already parsed (e.g. from a live-reviewer request); when set, `files` and `base`
+    # Already parsed (e.g. from a relay request); when set, `files` and `base`
     # are not used.
     changes: dict[str, FileChange] | None = None
 

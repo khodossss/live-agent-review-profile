@@ -1,7 +1,7 @@
-"""Command lines: `live-reviewer-context` (the contract with live-reviewer) and
-`live-reviewer-exec` (a stand-in reviewer binary for live probes only).
+"""Command lines: `live-agent-review-context` (the contract with live-agent-review) and
+`live-agent-review-exec` (a stand-in reviewer binary for live probes only).
 
-`live-reviewer-context` reads one JSON object on stdin:
+`live-agent-review-context` reads one JSON object on stdin:
 
     {"version": 1, "rule": "R2" | null,
      "copies": [{"top": "<abs path>", "base": "<commit>" | null,
@@ -12,16 +12,17 @@
 UTF-8, to stdout. Exit codes: 0 built (stdout may be empty: nothing affected),
 3 degraded (stdout holds what was built and a line saying which graph was not
 available), 2 bad input (stdout empty). stderr: one line of counts and time, or
-the reason of a failure; never code. `--from-request` reads a live-reviewer request
+the reason of a failure; never code. `--from-request` reads a live-agent-review request
 instead and takes the copies and changed ranges from its diff section.
 
-`live-reviewer-exec` is put in `LIVE_REVIEWER_CLAUDE` or `LIVE_REVIEWER_CODEX`
-for a live probe without a live-reviewer change; it is a probe tool, not for
-users. The real binary is `LIVE_REVIEWER_AGENT_REAL`.
-Started as a reviewer (`LIVE_REVIEWER_REVIEWER=1`) it reads the request from
+`live-agent-review-exec` goes in `LIVE_AGENT_REVIEW_CLAUDE` or
+`LIVE_AGENT_REVIEW_CODEX`
+for a live probe without a live-agent-review change; it is a probe tool, not for
+users. The real binary is `LIVE_AGENT_REVIEW_AGENT_REAL`.
+Started as a reviewer (`LIVE_AGENT_REVIEW_REVIEWER=1`) it reads the request from
 stdin, appends the section and runs the real binary with the same arguments;
 otherwise it only runs the real binary. Not for measurement: a request the
-live-reviewer saves in debug mode does not hold the section.
+live-agent-review saves in debug mode does not hold the section.
 """
 
 from __future__ import annotations
@@ -36,15 +37,15 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from live_reviewer_agent import graph, section
-from live_reviewer_agent.context import DEFAULT_BUDGET
-from live_reviewer_agent.hunks import parse_request
-from live_reviewer_agent.section import DEFAULT_DEADLINE
+from live_agent_review_profile import graph, section
+from live_agent_review_profile.context import DEFAULT_BUDGET
+from live_agent_review_profile.hunks import parse_request
+from live_agent_review_profile.section import DEFAULT_DEADLINE
 
 EXIT_OK, EXIT_BAD_INPUT, EXIT_DEGRADED = 0, 2, 3
-REAL_ENV = "LIVE_REVIEWER_AGENT_REAL"
-REVIEWER_ENV = "LIVE_REVIEWER_REVIEWER"
-DEADLINE_ENV = "LIVE_REVIEWER_CONTEXT_DEADLINE"
+REAL_ENV = "LIVE_AGENT_REVIEW_AGENT_REAL"
+REVIEWER_ENV = "LIVE_AGENT_REVIEW_REVIEWER"
+DEADLINE_ENV = "LIVE_AGENT_REVIEW_CONTEXT_DEADLINE"
 
 
 class BadInputError(Exception):
@@ -98,7 +99,7 @@ def copies_from_request(request: str) -> list[section.CopyInput]:
 def _report(result: section.Result) -> None:
     s = result.stats
     print(
-        f"live-reviewer-context {result.outcome} {result.seconds:.1f}s "
+        f"live-agent-review-context {result.outcome} {result.seconds:.1f}s "
         f"changed={s.changed} symbols={s.symbols} "
         f"callers={s.callers} tests={s.tests} importers={s.importers} "
         f"omitted={s.omitted} chars={len(result.text)}",
@@ -125,18 +126,20 @@ def _forget(target: str | None) -> int:
 
 def profile_text() -> str:
     return (
-        resources.files("live_reviewer_agent")
-        .joinpath("live-reviewer.md")
+        resources.files("live_agent_review_profile")
+        .joinpath("live-agent-review.md")
         .read_text(encoding="utf-8")
     )
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="live-reviewer-context", description=__doc__.split("\n", 1)[0]
+        prog="live-agent-review-context", description=__doc__.split("\n", 1)[0]
     )
     parser.add_argument(
-        "--from-request", action="store_true", help="stdin is a live-reviewer request"
+        "--from-request",
+        action="store_true",
+        help="stdin is a live-agent-review request",
     )
     parser.add_argument("--budget", type=int, default=None)
     parser.add_argument("--deadline", type=float, default=None)
@@ -145,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
         "forget", help="delete cached graphs (all, or of one working copy)"
     )
     forget.add_argument("top", nargs="?")
-    sub.add_parser("profile", help="print the reviewer profile live-reviewer.md")
+    sub.add_parser("profile", help="print the reviewer profile live-agent-review.md")
     warm = sub.add_parser("warm", help="build the graph of a working copy now")
     warm.add_argument("top")
     args = parser.parse_args(argv)
@@ -155,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             graph.build_now(Path(args.top))
         except graph.GraphUnavailableError as exc:
-            print(f"live-reviewer-context warm failed: {exc}", file=sys.stderr)
+            print(f"live-agent-review-context warm failed: {exc}", file=sys.stderr)
             return 1
         return EXIT_OK
     if args.command == "profile":
@@ -169,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             copies, budget, deadline = parse_input(raw)
     except BadInputError as exc:
-        print(f"live-reviewer-context bad input: {exc}", file=sys.stderr)
+        print(f"live-agent-review-context bad input: {exc}", file=sys.stderr)
         return EXIT_BAD_INPUT
     result = section.build(
         copies,
@@ -184,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
 def _real_binary() -> str:
     real = os.environ.get(REAL_ENV)
     if not real:
-        print(f"live-reviewer-exec: {REAL_ENV} is not set", file=sys.stderr)
+        print(f"live-agent-review-exec: {REAL_ENV} is not set", file=sys.stderr)
         raise SystemExit(127)
     return real
 
@@ -203,7 +206,7 @@ def exec_main() -> int:
         _report(result)
     except Exception as exc:  # a probe must still reach the reviewer
         print(
-            f"live-reviewer-exec: context failed: {type(exc).__name__}",
+            f"live-agent-review-exec: context failed: {type(exc).__name__}",
             file=sys.stderr,
         )
     if extra:

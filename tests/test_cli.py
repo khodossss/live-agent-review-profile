@@ -4,8 +4,8 @@ import sys
 
 import pytest
 
-from live_reviewer_agent import cli
-from live_reviewer_agent.context import is_secret_file, is_test_path
+from live_agent_review_profile import cli
+from live_agent_review_profile.context import is_secret_file, is_test_path
 
 
 @pytest.mark.parametrize(
@@ -41,10 +41,10 @@ def test_no_copies_is_ok_and_empty(
 
 def test_profile_is_shipped() -> None:
     text = cli.profile_text()
-    assert text.startswith("---\nname: live-reviewer\n")
+    assert text.startswith("---\nname: live-agent-review\n")
     assert (
         "model:" not in text
-    )  # both harnesses: the model stays the live-reviewer's choice
+    )  # both harnesses: the model stays the live-agent-review's choice
 
 
 def test_secret_and_test_names() -> None:

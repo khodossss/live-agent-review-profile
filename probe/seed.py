@@ -1,7 +1,7 @@
 """Seeded windows: a required field added to a declaration in the window copy,
 the caller outside the diff left as is.
 
-Run with this repository's venv (live-reviewer is its dev dependency). Reads
+Run with this repository's venv (live-agent-review is its dev dependency). Reads
 the window copies and requests prep.py made under PROBE; writes the seeded
 copies `copies/<stem>s`, their requests `<stem>s.profile.txt` and
 `<stem>s.profile_section.txt`, and `seed-meta.json`. Requests are rebuilt with
@@ -21,11 +21,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from live_reviewer import review, reviewers
+from live_agent_review import review, reviewers
 
-from live_reviewer_agent import graph, section
-from live_reviewer_agent.cli import profile_text
-from live_reviewer_agent.hunks import parse_request
+from live_agent_review_profile import graph, section
+from live_agent_review_profile.cli import profile_text
+from live_agent_review_profile.hunks import parse_request
 
 PROBE = Path(sys.argv[1])
 DIFF = "## Diff of the changed files (per working copy)\n"
@@ -109,7 +109,7 @@ def the_profile() -> reviewers.Reviewer:
     home = Path(tempfile.mkdtemp())
     agents = home / "p" / ".claude" / "agents"
     agents.mkdir(parents=True)
-    (agents / "live-reviewer.md").write_text(profile_text(), encoding="utf-8")
+    (agents / "live-agent-review.md").write_text(profile_text(), encoding="utf-8")
     found, warnings = reviewers.load_with_warnings(home / "p", home=home)
     assert not warnings, warnings
     return found[0]

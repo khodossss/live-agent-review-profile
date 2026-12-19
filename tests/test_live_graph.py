@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from live_reviewer_agent import graph, section
+from live_agent_review_profile import graph, section
 
 
 def _git(repo: Path, *args: str) -> str:

@@ -1,36 +1,36 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Live Reviewer Agent" width="100%">
+  <img src="docs/banner.svg" alt="Live Agent Review Profile" width="100%">
 </p>
 
-<h1 align="center">Live Reviewer Agent</h1>
+<h1 align="center">Live Agent Review Profile</h1>
 
-<p align="center"><b>A ready reviewer for Live Reviewer: few findings, each with evidence, each pinned to its lines.</b></p>
+<p align="center"><b>A ready reviewer for Live Agent Review: few findings, each with evidence, each pinned to its lines.</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/works%20with-live--reviewer%200.1.0-6e40c9" alt="works with live-reviewer 0.1.0">
+  <img src="https://img.shields.io/badge/works%20with-live--agent--review%200.1.0-6e40c9" alt="works with live-agent-review 0.1.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
 
-| Part of Live Reviewer | |
+| Part of Live Agent Review | |
 |---|---|
-| **[live-reviewer](https://github.com/khodossss/live-reviewer)**: the relay. It watches the agent's session, runs the reviewer and delivers findings mid-task | required |
-| **[live-reviewer-agent](https://github.com/khodossss/live-reviewer-agent)**: a ready reviewer profile for the relay | ← you are here |
+| **[live-agent-review](https://github.com/khodossss/live-agent-review)**: the relay. It watches the agent's session, runs the reviewer and delivers findings mid-task | required |
+| **[live-agent-review-profile](https://github.com/khodossss/live-agent-review-profile)**: a ready reviewer profile for the relay | ← you are here |
 
 ## Install
 
-In a project where live-reviewer is installed:
+In a project where live-agent-review is installed:
 
 ```sh
-curl -fsSL --create-dirs -o .claude/agents/live-reviewer.md https://raw.githubusercontent.com/khodossss/live-reviewer-agent/master/src/live_reviewer_agent/live-reviewer.md
-live-reviewer reviewers   # should list "live-reviewer" from the project file
+curl -fsSL --create-dirs -o .claude/agents/live-agent-review.md https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/src/live_agent_review_profile/live-agent-review.md
+live-agent-review reviewers   # should list "live-agent-review" from the project file
 ```
 
 ```powershell
-New-Item -ItemType Directory -Force .claude\agents | Out-Null; Invoke-WebRequest https://raw.githubusercontent.com/khodossss/live-reviewer-agent/master/src/live_reviewer_agent/live-reviewer.md -OutFile .claude\agents\live-reviewer.md
-live-reviewer reviewers
+New-Item -ItemType Directory -Force .claude\agents | Out-Null; Invoke-WebRequest https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/src/live_agent_review_profile/live-agent-review.md -OutFile .claude\agents\live-agent-review.md
+live-agent-review reviewers
 ```
 
-The profile replaces the built-in reviewer; to go back, delete the file. `live-reviewer reviewers` notes that `description` and `tools` are not applied: that is expected.
+The profile replaces the built-in reviewer; to go back, delete the file. `live-agent-review reviewers` notes that `description` and `tools` are not applied: that is expected.
 
 ## What the profile does
 
@@ -39,13 +39,13 @@ The profile replaces the built-in reviewer; to go back, delete the file. `live-r
 - Never repeats an earlier finding, even in other words.
 - Also checks the task goal, and callers outside the diff that the change breaks.
 
-It sets no model: that is `LIVE_REVIEWER_MODEL` or the relay's default. It works the same with the Codex reviewer (`LIVE_REVIEWER_REVIEWER_HARNESS=codex`).
+It sets no model: that is `LIVE_AGENT_REVIEW_MODEL` or the relay's default. It works the same with the Codex reviewer (`LIVE_AGENT_REVIEW_REVIEWER_HARNESS=codex`).
 
-The results in the live-reviewer README were measured with the built-in reviewer. Against it, on 15 real review windows with two runs each: on the 12 windows not used to revise the profile, the profile found 2 of 7 known defects in both runs and the built-in reviewer 1 of 7; each gave one other finding. At this volume the difference cannot be told from run-to-run variance. Details: [probe/README.md](probe/README.md).
+The results in the live-agent-review README were measured with the built-in reviewer. Against it, on 15 real review windows with two runs each: on the 12 windows not used to revise the profile, the profile found 2 of 7 known defects in both runs and the built-in reviewer 1 of 7; each gave one other finding. At this volume the difference cannot be told from run-to-run variance. Details: [probe/README.md](probe/README.md).
 
 ## Compatibility
 
-Checked with live-reviewer **0.1.0** by a test in the gate (`tests/test_compat.py`): the relay's own code parses the profile with no warning, and the fields it does not apply are the ones it prints.
+Checked with live-agent-review **0.1.0** by a test in the gate (`tests/test_compat.py`): the relay's own code parses the profile with no warning, and the fields it does not apply are the ones it prints.
 
 <details>
 <summary><b>How the profile fits the relay</b></summary>

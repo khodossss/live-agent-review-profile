@@ -1,5 +1,5 @@
-from live_reviewer_agent.context import declaration_lines
-from live_reviewer_agent.graph import Node
+from live_agent_review_profile.context import declaration_lines
+from live_agent_review_profile.graph import Node
 
 
 def _node(start: int, end: int) -> Node:

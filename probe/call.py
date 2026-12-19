@@ -1,6 +1,6 @@
-"""Call a reviewer on the prepared requests (live-reviewer's own call_reviewer).
+"""Call a reviewer on the prepared requests (live-agent-review's own call_reviewer).
 
-Run with the live-reviewer's venv python (read-only import). Stops at the first failed
+Run with live-agent-review's venv python (read-only import). Stops at the first failed
 call: a usage limit must not be retried.
 
 Codex sees only the request text and runs in an empty temp dir. Claude reads
@@ -16,7 +16,7 @@ import tempfile
 import time
 from pathlib import Path
 
-# Usage (live-reviewer venv):
+# Usage (live-agent-review venv):
 #   python probe/call.py <probe dir> <binary> <variants,csv> <results file>
 #                        [codex|claude] [repeats] [max calls]
 PROBE = Path(sys.argv[1])
@@ -27,9 +27,9 @@ HARNESS = sys.argv[5] if len(sys.argv) > 5 else "codex"
 REPEATS = int(sys.argv[6]) if len(sys.argv) > 6 else 1
 MAX_CALLS = int(sys.argv[7]) if len(sys.argv) > 7 else 10
 
-os.environ["LIVE_REVIEWER_REVIEWER_HARNESS"] = HARNESS
-from live_reviewer import review  # noqa: E402
-from live_reviewer.reviewers import Reviewer  # noqa: E402
+os.environ["LIVE_AGENT_REVIEW_REVIEWER_HARNESS"] = HARNESS
+from live_agent_review import review  # noqa: E402
+from live_agent_review.reviewers import Reviewer  # noqa: E402
 
 
 def batch_top(request: str) -> str:
@@ -61,7 +61,9 @@ for repeat in range(1, REPEATS + 1):
             if calls >= MAX_CALLS:
                 print(f"stopped: call budget {MAX_CALLS} reached", flush=True)
                 sys.exit(0)
-            name = "default" if variant in ("default", "builtin") else "live-reviewer"
+            name = (
+                "default" if variant in ("default", "builtin") else "live-agent-review"
+            )
             stem = f"{m['unit']}-{m['review']}"
             request = (PROBE / f"{stem}.{variant}.txt").read_text(encoding="utf-8")
             copy = PROBE / "copies" / stem

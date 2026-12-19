@@ -1,4 +1,4 @@
-from live_reviewer_agent.hunks import WHOLE, parse_diff, parse_request
+from live_agent_review_profile.hunks import WHOLE, parse_diff, parse_request
 
 DIFF = """\
 diff --git a/src/a.py b/src/a.py

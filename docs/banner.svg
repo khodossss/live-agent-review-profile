@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live Reviewer Agent" viewBox="0 0 1280 320">
-  <!-- Derived from docs/banner.svg of live-reviewer: same palette and shapes, reviewer track in focus. -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live Agent Review Profile" viewBox="0 0 1280 320">
+  <!-- Derived from docs/banner.svg of live-agent-review: same palette and shapes, reviewer track in focus. -->
   <defs>
     <linearGradient id="bg"><stop offset=".26" stop-color="#0d1117"/><stop offset="1" stop-color="#181744"/></linearGradient>
     <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
@@ -7,8 +7,8 @@
   <rect width="1280" height="320" fill="url(#bg)"/>
 
   <!-- title -->
-  <text x="56" y="160" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="700" fill="#e6edf3">Live Reviewer Agent</text>
-  <text x="58" y="196" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#9198a1">A ready reviewer for Live Reviewer</text>
+  <text x="56" y="160" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#e6edf3">Live Agent Review Profile</text>
+  <text x="58" y="196" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#9198a1">A ready reviewer for Live Agent Review</text>
 
   <!-- worker track, dimmed -->
   <g opacity="0.32">
@@ -34,7 +34,7 @@
   <rect x="540" y="196" width="168" height="64" rx="8" fill="#ffb343" opacity="0.22" filter="url(#soft)"/>
   <path d="M548 196H692L708 212V252A8 8 0 0 1 700 260H548A8 8 0 0 1 540 252V204A8 8 0 0 1 548 196Z" fill="#161b33" stroke="#ffb343" stroke-width="1.8"/>
   <path d="M692 196V212H708" fill="none" stroke="#ffb343" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="554" y="222" font-family="DejaVu Sans Mono, ui-monospace, Consolas, monospace" font-size="14" fill="#ffb343">live-reviewer.md</text>
+  <text x="554" y="222" font-family="DejaVu Sans Mono, ui-monospace, Consolas, monospace" font-size="12" fill="#ffb343">live-agent-review.md</text>
   <path d="M554 236H660M554 246H636" stroke="#9198a1" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
 
   <!-- plug into the reviewer track -->

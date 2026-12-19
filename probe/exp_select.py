@@ -1,7 +1,7 @@
 """Built-in reviewer vs the profile: pick windows, rebuild full window copies,
 write the requests of both variants.
 
-Run with this repository's venv (live-reviewer is its dev dependency):
+Run with this repository's venv (live-agent-review is its dev dependency):
 
     python probe/exp_select.py <measure dir> <out dir>
 
@@ -37,9 +37,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from live_reviewer import review, reviewers
+from live_agent_review import review, reviewers
 
-from live_reviewer_agent.cli import profile_text
+from live_agent_review_profile.cli import profile_text
 
 SEED = 2026
 KNOWN_PER_SLICE = {"codex": 5, "claude": 5}
@@ -361,7 +361,7 @@ def the_profile() -> reviewers.Reviewer:
     home = Path(tempfile.mkdtemp())
     agents = home / "p" / ".claude" / "agents"
     agents.mkdir(parents=True)
-    (agents / "live-reviewer.md").write_text(profile_text(), encoding="utf-8")
+    (agents / "live-agent-review.md").write_text(profile_text(), encoding="utf-8")
     found, warnings = reviewers.load_with_warnings(home / "p", home=home)
     assert not warnings, warnings
     return found[0]

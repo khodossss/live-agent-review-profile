@@ -1,7 +1,7 @@
 """Changed line ranges of a unified diff, on the new side of each file.
 
 Two sources give the same shape: the diff `git diff -U0` prints for the files of
-one working copy, and the diff section of a live-reviewer request
+one working copy, and the diff section of a live-agent-review request
 (`review.build_request`: `### Working copy <top>` lines, each followed by
 `diff --git` blocks). A pure deletion (`+c,0`) is the point `c`: the line after
 which the lines went, so the symbol that held them is still found. A new file
@@ -63,7 +63,7 @@ def parse_diff(text: str) -> dict[str, FileChange]:
 
 
 def parse_request(request: str) -> dict[str, dict[str, FileChange]]:
-    """Working copy -> changed files, from the diff section of a live-reviewer request.
+    """Working copy -> changed files, from the diff section of a relay request.
 
     Only the diff section is read: from its header to the next `## ` header.
     A request without one gives nothing."""

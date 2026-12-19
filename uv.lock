@@ -786,12 +786,12 @@ wheels = [
 ]
 
 [[package]]
-name = "live-reviewer"
+name = "live-agent-review"
 version = "0.1.0"
-source = { git = "https://github.com/khodossss/live-reviewer?rev=065d94077d3b80ecb1900e71a9ddc240a21a4879#065d94077d3b80ecb1900e71a9ddc240a21a4879" }
+source = { git = "https://github.com/khodossss/live-agent-review?rev=4cb9d232511a1d96a09301f9c4d9c5ea52cf93e8#4cb9d232511a1d96a09301f9c4d9c5ea52cf93e8" }
 
 [[package]]
-name = "live-reviewer-agent"
+name = "live-agent-review-profile"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
@@ -800,7 +800,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "live-reviewer" },
+    { name = "live-agent-review" },
     { name = "mypy" },
     { name = "pre-commit" },
     { name = "pytest" },
@@ -812,7 +812,7 @@ requires-dist = [{ name = "code-review-graph", specifier = "==2.4.0.1" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "live-reviewer", git = "https://github.com/khodossss/live-reviewer?rev=065d94077d3b80ecb1900e71a9ddc240a21a4879" },
+    { name = "live-agent-review", git = "https://github.com/khodossss/live-agent-review?rev=4cb9d232511a1d96a09301f9c4d9c5ea52cf93e8" },
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pytest", specifier = ">=9.2.0" },

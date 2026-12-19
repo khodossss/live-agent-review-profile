@@ -2,7 +2,7 @@
 
 Source: code-review-graph (Tree-sitter, SQLite), pinned in `pyproject.toml`.
 Invariants:
-- nothing is written into the working copy or its `.live-reviewer/`: the graph
+- nothing is written into the working copy or its `.live-agent-review/`: the graph
   lives in the user's cache (`cache_root()`, one folder per working copy, named
   by a hash of its path) and the library is always run with `CRG_DATA_DIR`
   pointing there; `code-review-graph install` (which writes `.gitignore`,
@@ -32,9 +32,9 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-CACHE_ENV = "LIVE_REVIEWER_AGENT_CACHE"
+CACHE_ENV = "LIVE_AGENT_REVIEW_AGENT_CACHE"
 CRG_ENV = (
-    "LIVE_REVIEWER_AGENT_CRG"  # the code-review-graph executable, if not next to us
+    "LIVE_AGENT_REVIEW_AGENT_CRG"  # the code-review-graph executable, if not next to us
 )
 SCHEMA_VERSION = "15"
 # Edges whose target the library resolved to one definition. Name-only matches
@@ -54,9 +54,9 @@ def cache_root() -> Path:
         return Path(explicit)
     if sys.platform == "win32":
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-        return Path(base) / "live-reviewer-agent"
+        return Path(base) / "live-agent-review-profile"
     xdg = os.environ.get("XDG_CACHE_HOME")
-    return (Path(xdg) if xdg else Path.home() / ".cache") / "live-reviewer-agent"
+    return (Path(xdg) if xdg else Path.home() / ".cache") / "live-agent-review-profile"
 
 
 def copy_key(top: Path) -> str:
@@ -179,7 +179,7 @@ def _start_build(top: Path) -> None:
     (folder / BUILDING).write_text("{}", encoding="utf-8")
     try:
         subprocess.Popen(
-            [sys.executable, "-m", "live_reviewer_agent.warm", str(top)],
+            [sys.executable, "-m", "live_agent_review_profile.warm", str(top)],
             cwd=folder,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
