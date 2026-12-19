@@ -105,3 +105,115 @@ Codex reads no files: it sees the request text only.
 - The other findings are not judged; three of four make the same point about
   errors of an `onFailure` listener piling up.
 - Every finding had `lines`: one line, or the first and the last.
+
+## Built-in reviewer vs the profile, real windows
+
+15 recorded windows of the measure (`exp_select.py`, seed 2026), one per
+session:
+- 10 windows where a relay finding was judged correct (a known defect; 11
+  defects): 5 from the Codex slice, 5 from the Claude slice;
+- 5 windows where the relay reported nothing: 3 Codex, 2 Claude.
+
+Each window copy is the full state at the review: the window's HEAD plus the
+latest state of every file the session's earlier requests showed. The
+window's files are checked against the review's sha256 fingerprints; all 15
+passed. 30 candidates were replaced: saved requests are redacted, and the
+redaction also hits ordinary code (`key = …` becomes `[redacted:secret]`), so
+such a file cannot be restored. The live reviewer got the diff unredacted;
+the replacement biases the sample towards windows without such lines.
+
+Both variants: Claude sonnet, Read/Grep/Glob, cwd = the window copy, the
+request built by live-reviewer 0.1.0 (`build_request`) from the saved one;
+the only difference is the profile block. No Affected code section. One call
+per window and variant (30 calls), no failures, copies unchanged.
+
+Judge: one read-only Codex per window with findings (6 calls), blind: the
+findings of both variants shuffled and renamed, the known defect's judged
+evidence given, `same_as` and `correct` asked (`exp_judge.py`). Counts:
+`exp_report.py`.
+
+| | built-in | profile |
+|---|---|---|
+| known defects found (of 11) | 4 | 2 |
+| other findings | 3 | 1 |
+| other: correct / wrong / unverifiable | 1 / 1 / 1 | 1 / 0 / 0 |
+| findings on the 5 windows without relay findings | 1 (correct) | 1 (correct) |
+| code findings with lines, in the right form | 5 of 5, 5 of 5 | 3 of 3, 3 of 3 |
+| severity | high 1, warning 5, info 1 | high 1, warning 2 |
+| seconds per call, median (max) | 9 (22) | 9 (12) |
+| cost, USD (15 calls) | 0.93 | 0.86 |
+
+Known defects: found by both 1, only built-in 3, only profile 1, neither 6.
+
+| slice | known found: built-in / profile | other: built-in / profile |
+|---|---|---|
+| Codex (8 windows, 6 defects) | 1 / 0 | 1 / 1 |
+| Claude (7 windows, 5 defects) | 3 / 2 | 2 / 0 |
+
+- The profile is quieter: fewer findings, no wrong one; it also found fewer
+  known defects. With 11 defects and one call each, the gap (4 vs 2) is within
+  what one call's variance gives (see b79ad386 above: 1 of 3 calls).
+- Both miss most known defects of the Codex slice (found by a Codex reviewer
+  in the measure): 1 of 6 and 0 of 6.
+
+Limits: 15 windows, one call per window and variant, one project, an LLM
+judge, a sample biased towards windows without redacted lines.
+
+## Profile v2 and repeats, same windows
+
+Profile v2 changes three rules of v1, chosen from the three windows where
+only the built-in reviewer found the known defect (cc898db2, 5e7513e2,
+e852f2b9; read from the findings, no new calls):
+- no limit of 3 files to read: read as many as needed to confirm or drop a
+  suspicion;
+- a deviation from the goal that the worker names but does not resolve is a
+  contradiction of the goal (cc898db2);
+- a test that does not check what its title says, a name that promises
+  behaviour the code does not have, and a comment garbled by a wrong encoding
+  are defects, not style or unfinished work (5e7513e2, e852f2b9).
+
+Those three windows shaped v2, so v2 is judged on the other 12 windows
+(7 known defects); the 15-window line is given for completeness.
+
+Runs: built-in once more (r2, 15 calls), profile v2 twice (30 calls); the
+earlier built-in r1 and profile v1 r1 kept. 45 new calls, no failures,
+copies unchanged. Judge: one blind Codex pass over all 75 calls' findings
+per window with findings (6 calls); the v1 run's counts came out the same as
+in its own judging.
+
+| | built-in r1 | built-in r2 | profile v1 | profile v2 r1 | profile v2 r2 |
+|---|---|---|---|---|---|
+| known found, 15 windows (of 11) | 4 | 3 | 2 | 4 | 4 |
+| known found, 12 windows (of 7) | 1 | 1 | 2 | 2 | 2 |
+| other findings, 15 windows | 3 | 2 | 1 | 1 | 1 |
+| other findings, 12 windows | 1 | 1 | 1 | 1 | 1 |
+| other: correct / wrong / unverifiable, 15 windows | 1 / 1 / 1 | 1 / 0 / 1 | 1 / 0 / 0 | 1 / 0 / 0 | 1 / 0 / 0 |
+| code findings with lines, in the right form | 5 of 5, 5 | 5 of 5, 4 | 3 of 3, 3 | 6 of 6, 6 | 5 of 5, 5 |
+| seconds per call, median (max) | 9 (22) | 8 (14) | 9 (12) | 9 (19) | 8 (13) |
+
+Cost is comparable only within a repeat: r2 sent the same requests again and
+hit the prompt cache (built-in 0.93 vs 0.24 USD, v2 0.95 vs 0.29 USD for 15
+calls; v1 0.86).
+
+Each known defect: in how many runs it was found.
+
+| window | defect | built-in (of 2) | profile v1 (of 1) | profile v2 (of 2) |
+|---|---|---|---|---|
+| claude db0e45f2 | K1 | 2 | 1 | 2 |
+| claude 511383f5 | K1 | 0 | 1 | 2 |
+| claude 3cd3829e | K1 | 0 | 0 | 0 |
+| codex 71dcff76, c8adcb97, b79ad386, 1faa7863 | K1 each | 0 | 0 | 0 |
+| claude cc898db2 (shaped v2) | K1 | 1 | 0 | 0 |
+| claude 5e7513e2 (shaped v2) | K1 | 2 | 0 | 2 |
+| codex e852f2b9 (shaped v2) | K1 | 0 | 0 | 0 |
+| codex e852f2b9 (shaped v2) | K2 | 2 | 0 | 2 |
+
+- On the 12 windows v2 finds what v1 found (2 of 7, both repeats) with the
+  same one other finding; built-in finds 1 of 7 in both repeats. The
+  difference is one defect (511383f5), within variance at this volume.
+- The built-in reviewer's own variance: 4 and 3 of 11 across two repeats.
+- v2 recovers two of the three defects it was written for; the third
+  (cc898db2, a process deviation at info level) it still does not report.
+- Neither variant finds any known defect of the Codex slice but e852f2b9 K2.
+
+Limits: as above; v2 has two runs, v1 one.

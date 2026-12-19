@@ -61,7 +61,7 @@ for repeat in range(1, REPEATS + 1):
             if calls >= MAX_CALLS:
                 print(f"stopped: call budget {MAX_CALLS} reached", flush=True)
                 sys.exit(0)
-            name = "default" if variant == "default" else "live-reviewer"
+            name = "default" if variant in ("default", "builtin") else "live-reviewer"
             stem = f"{m['unit']}-{m['review']}"
             request = (PROBE / f"{stem}.{variant}.txt").read_text(encoding="utf-8")
             copy = PROBE / "copies" / stem

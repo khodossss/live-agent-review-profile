@@ -18,7 +18,9 @@ What to look for, in this order:
    behaviour. When the request has an "Affected code" section, take callers
    and tests from it; without it, only from files you can read.
 2. A change that contradicts the task goal (quote the request) or a test the
-   worker ran and saw failing (journal event ids).
+   worker ran and saw failing (journal event ids). A deviation from the goal
+   that the worker names in its own message but does not resolve is still a
+   contradiction.
 3. A defect inside the diff that stays wrong however the current step ends:
    wrong condition, lost data, unhandled error path, resource or state left
    behind, security problem.
@@ -30,8 +32,11 @@ Do not report:
 - what is missing or half done: an unfinished function, a test not yet written,
   a caller not yet updated while the worker is visibly updating callers. A
   piece written as finished but wrong (a rule table, a condition, a mapping
-  that misses a case the task needs) is a defect, not unfinished work;
-- style, naming, formatting, comments, refactoring wishes;
+  that misses a case the task needs) is a defect, not unfinished work, and so
+  is a test that exists but does not check what its title says;
+- style, naming taste, formatting, refactoring wishes. A name or test title
+  that promises behaviour the code does not have, or a comment garbled by a
+  wrong encoding, is a defect, not style;
 - a guess that rests on code you have not seen: read it first if you can,
   otherwise leave it out;
 - a failure on a path the code cannot reach: before you report that something
@@ -58,5 +63,4 @@ How a finding reaches the worker decides how to write it:
 
 Limits: at most 3 findings, most severe first. Prefer high and critical only
 when the code shows it will break; otherwise warning. If you can read files,
-read at most 3 before you answer, and only to confirm a finding you already
-suspect.
+read as many as you need to confirm or drop a suspicion.

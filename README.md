@@ -41,7 +41,7 @@ The profile replaces the built-in reviewer; to go back, delete the file. `live-r
 
 It sets no model: that is `LIVE_REVIEWER_MODEL` or the relay's default. It works the same with the Codex reviewer (`LIVE_REVIEWER_REVIEWER_HARNESS=codex`).
 
-The results in the live-reviewer README were measured with the built-in reviewer; this profile has not yet been measured on the same sessions.
+The results in the live-reviewer README were measured with the built-in reviewer. Against it, on 15 real review windows with two runs each: on the 12 windows not used to revise the profile, the profile found 2 of 7 known defects in both runs and the built-in reviewer 1 of 7; each gave one other finding. At this volume the difference cannot be told from run-to-run variance. Details: [probe/README.md](probe/README.md).
 
 ## Compatibility
 
