@@ -2,81 +2,56 @@
   <img src="docs/banner.svg" alt="Live Agent Review Profile" width="100%">
 </p>
 
-<h1 align="center">Live Agent Review Profile</h1>
+<h1 align="center">Catch the caller your diff missed</h1>
 
-<p align="center"><b>A ready reviewer for Live Agent Review: few findings, each with evidence, each pinned to its lines.</b></p>
+When your agent changes a shared function, the bug can be in a file it never touched. This optional [reviewer profile](src/live_agent_review_profile/live-agent-review.md) asks [Live Agent Review](https://github.com/khodossss/live-agent-review) to check callers first and report **up to three findings per review**, most severe first.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/works%20with-live--agent--review%200.1.0-6e40c9" alt="works with live-agent-review 0.1.0">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
-</p>
+## What a finding looks like
 
-| Part of Live Agent Review | |
-|---|---|
-| **[live-agent-review](https://github.com/khodossss/live-agent-review)**: the relay. It watches the agent's session, runs the reviewer and delivers findings mid-task | required |
-| **[live-agent-review-profile](https://github.com/khodossss/live-agent-review-profile)**: a ready reviewer profile for the relay | ← you are here |
+Imagine your agent updates the payment API to require an idempotency key. Checkout passes the new argument, and its tests pass. A background job still calls the old API.
+
+> **High** · `renewals.py:87` — `charge(invoice)` now requires a `key` argument. The nightly renewal job will raise `TypeError` before it submits the payment.
+
+That gives the agent a specific call to fix and a failure case to test while it still has the task in context.
+
+## When to use it
+
+Start with the built-in reviewer for general code review. Try this profile when you want the reviewer to:
+
+- **Follow a change across files.** Check callers and tests for assumptions about arguments, return values and error handling.
+- **Check the original request.** Flag a change that contradicts a requirement, even if the tests pass.
+- **Keep feedback focused.** Cite the exact lines or test result. Skip style preferences, work still in progress and issues already reported.
+
+The reviewer can only check code it can see. Claude Code can read project files. With the default Codex review setup, callers outside the supplied diff are out of view.
 
 ## Install
 
-In a project where live-agent-review is installed:
+Already have [Live Agent Review](https://github.com/khodossss/live-agent-review#quick-start) installed? Run the commands below from the root of your Git project. If you already have a custom `.claude/agents/live-agent-review.md`, [compare the instructions](src/live_agent_review_profile/live-agent-review.md) before replacing it.
+
+**macOS or Linux**
 
 ```sh
 curl -fsSL --create-dirs -o .claude/agents/live-agent-review.md https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/src/live_agent_review_profile/live-agent-review.md
-live-agent-review reviewers   # should list "live-agent-review" from the project file
-```
-
-```powershell
-New-Item -ItemType Directory -Force .claude\agents | Out-Null; Invoke-WebRequest https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/src/live_agent_review_profile/live-agent-review.md -OutFile .claude\agents\live-agent-review.md
 live-agent-review reviewers
 ```
 
-The profile replaces the built-in reviewer; to go back, delete the file. `live-agent-review reviewers` notes that `description` and `tools` are not applied: that is expected.
-
-## What the profile does
-
-- Reports only what it can show with evidence: a line, an event, a test result.
-- Pins each finding to its lines, so the relay drops it as soon as that place is edited.
-- Never repeats an earlier finding, even in other words.
-- Also checks the task goal, and callers outside the diff that the change breaks.
-
-It sets no model: that is `LIVE_AGENT_REVIEW_MODEL` or the relay's default. It works the same with the Codex reviewer (`LIVE_AGENT_REVIEW_REVIEWER_HARNESS=codex`).
-
-The results in the live-agent-review README were measured with the built-in reviewer. Against it, on 15 real review windows with two runs each: on the 12 windows not used to revise the profile, the profile found 2 of 7 known defects in both runs and the built-in reviewer 1 of 7; each gave one other finding. At this volume the difference cannot be told from run-to-run variance. Details: [probe/README.md](probe/README.md).
-
-## Compatibility
-
-Checked with live-agent-review **0.1.0** by a test in the gate (`tests/test_compat.py`): the relay's own code parses the profile with no warning, and the fields it does not apply are the ones it prints.
-
 <details>
-<summary><b>How the profile fits the relay</b></summary>
+<summary><b>PowerShell</b></summary>
 
-What the profile uses from the relay's request, and what it gives back:
+```powershell
+New-Item -ItemType Directory -Force .claude/agents | Out-Null
+Invoke-WebRequest https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/src/live_agent_review_profile/live-agent-review.md -OutFile .claude/agents/live-agent-review.md
+live-agent-review reviewers
+```
 
-| Part | How the profile uses it |
-|---|---|
-| Task goal | A change that contradicts it is the second reason for a finding |
-| Journal events | Evidence of process findings (event ids) |
-| Diff | What is reviewed, including callers outside the diff it breaks |
-| Already reported | Never repeated, also in other words |
-| `lines` in the answer | One line, or the first and the last of one place; two distant places are two findings |
-
-How the relay treats the answer, and how the profile writes for it:
-- warning and above reach the worker at its next tool call; info waits for the end of the turn;
-- a finding with lines is dropped once its place is edited; one without lines is dropped at any edit of its file;
-- the reviewer only reads files.
 </details>
 
-## Experimental: Affected code
+Look for `live-agent-review` loaded from the project. A note about unused `description` and `tools` fields is expected. The profile replaces the built-in instructions. It uses the default model unless you set `LIVE_AGENT_REVIEW_MODEL`.
 
-Off by default and not part of the release. It builds a section on the callers of changed declarations from a code graph. On seeded defects it did not help the Claude reviewer, which reads files itself, and helped the Codex reviewer in 2 windows of 3, with one call per window: a direction, not a result. Details: [probe/README.md](probe/README.md).
+**To switch back**, move the file out of `.claude/agents/` or restore your previous copy.
 
-## Development
-
-```sh
-uv sync
-uv run python tools/gate.py
-```
+Tested with Live Agent Review **0.1.0**. See the [evaluation notes](probe/README.md) for the comparison with the built-in reviewer.
 
 ## License
 
-MIT
+[MIT](LICENSE)
