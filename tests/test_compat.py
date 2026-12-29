@@ -13,7 +13,7 @@ from live_agent_review import reviewers
 
 from live_agent_review_profile.cli import profile_text
 
-TESTED_WITH = "0.1.0"  # README names it; change both together
+TESTED_WITH = "0.2.0"  # README names it; change both together
 
 
 def _project(tmp_path: Path) -> Path:
