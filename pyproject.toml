@@ -19,7 +19,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     # The relay the profile is checked against (tests/test_compat.py).
-    "live-agent-review @ git+https://github.com/khodossss/live-agent-review@4cb9d232511a1d96a09301f9c4d9c5ea52cf93e8",
+    "live-agent-review @ git+https://github.com/khodossss/live-agent-review@v0.2.0",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
