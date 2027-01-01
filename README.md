@@ -7,7 +7,6 @@
 
 <p align="center"><a href="https://github.com/khodossss/live-agent-review"><img src="https://img.shields.io/badge/add--on_for-Live_Agent_Review-B84000" alt="add-on for: Live Agent Review"></a>
 <a href="#claude-code-or-codex-as-the-reviewer"><img src="https://img.shields.io/badge/reviewer-Claude_Code_%7C_Codex-B84000" alt="reviewer: Claude Code | Codex"></a>
-<a href="#what-we-measured"><img src="https://img.shields.io/badge/status-early-555555" alt="status: early"></a>
 <a href="https://github.com/khodossss/live-agent-review-profile/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-555555" alt="license: MIT"></a></p>
 
 **Your agent changed a function. Who checks the code that calls it?**
@@ -116,14 +115,14 @@ In this project:
 
 ## What we measured
 
-**We have not shown that this checklist finds more than the built-in reviewer.** Use it because you want this order of checks, not for a better score.
+We have not shown that this checklist finds more than the built-in reviewer. Use it because you want this order of checks, not for a better score.
 
 | Test | Result |
 |---|---|
 | **Broken callers we planted outside the change**, an earlier version of the file | Claude Code found them in 5 of 6 reviews, Codex in 0 of 3 |
 | **Real recorded reviews with 7 known problems**, this version | The checklist found 2, the built-in reviewer 1. Both the same in two runs |
 
-One problem of difference can be chance. Three more recordings were used to improve the file, so they are not counted here. All reviews come from one TypeScript project and Live Agent Review 0.1.0. An AI judge compared the findings. Version 0.2.0 loads the file; its reviews with this checklist were not measured. [Method and all numbers](https://github.com/khodossss/live-agent-review-profile/blob/master/probe/README.md)
+One problem of difference can be chance. All reviews come from one TypeScript project and Live Agent Review 0.1.0. An AI judge compared the findings. Version 0.2.0 loads the file; its reviews with this checklist were not measured. [Method and all numbers](https://github.com/khodossss/live-agent-review-profile/blob/master/probe/README.md)
 
 ## Part of Live Agent Review
 
@@ -139,7 +138,8 @@ Made by [Alexander Khodos](https://github.com/khodossss). Other open-source tool
 
 <table>
 <tr>
-<td align="center" valign="top" width="50%"><a href="https://github.com/khodossss/open-ui-mcp"><img src="https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/docs/img/projects/open-ui-mcp.svg" width="64" height="64" alt=""><br><b>Open UI MCP</b></a><br>Give your AI agent better design taste. Unofficial.</td>
-<td align="center" valign="top" width="50%"><a href="https://github.com/khodossss/incognito-sql"><img src="https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/docs/img/projects/incognito-sql.svg" width="64" height="64" alt=""><br><b>Incognito SQL</b></a><br>Give AI access to your database. Keep personal data private.</td>
+<td align="center" valign="top" width="33%"><a href="https://github.com/khodossss/open-ui-mcp"><img src="https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/docs/img/projects/open-ui-mcp.svg" width="64" height="64" alt=""><br><b>Open UI MCP</b></a><br>Give your AI agent better design taste. Unofficial.</td>
+<td align="center" valign="top" width="33%"><a href="https://github.com/khodossss/incognito-sql"><img src="https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/docs/img/projects/incognito-sql.svg" width="64" height="64" alt=""><br><b>Incognito SQL</b></a><br>Give AI access to your database. Choose what it can see.</td>
+<td align="center" valign="top" width="33%"><a href="https://github.com/khodossss/ps5-remoteplay-mcp"><img src="https://raw.githubusercontent.com/khodossss/live-agent-review-profile/master/docs/img/projects/ps5-remoteplay-mcp.svg" width="64" height="64" alt=""><br><b>PS5 Remote Play MCP</b></a><br>Give your AI agent a controller. Unofficial.</td>
 </tr>
 </table>
