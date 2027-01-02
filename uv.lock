@@ -787,8 +787,8 @@ wheels = [
 
 [[package]]
 name = "live-agent-review"
-version = "0.2.0"
-source = { git = "https://github.com/khodossss/live-agent-review?rev=v0.2.0#1bba686694bc94511944191643d7faf99411e454" }
+version = "0.2.1"
+source = { git = "https://github.com/khodossss/live-agent-review?rev=v0.2.1#54775f5dd2581ea7278caf1a0ffe8208025ff349" }
 
 [[package]]
 name = "live-agent-review-profile"
@@ -812,7 +812,7 @@ requires-dist = [{ name = "code-review-graph", specifier = "==2.4.0.1" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "live-agent-review", git = "https://github.com/khodossss/live-agent-review?rev=v0.2.0" },
+    { name = "live-agent-review", git = "https://github.com/khodossss/live-agent-review?rev=v0.2.1" },
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pytest", specifier = ">=9.2.0" },
