@@ -88,7 +88,7 @@ Invoke-WebRequest -UseBasicParsing -OutFile .claude\agents\live-agent-review.md 
 uvx live-agent-review@latest reviewers
 ```
 
-You should see `live-agent-review` with the path of the new file. A note that `description` and `tools` are not applied is expected. Checked with Live Agent Review 0.2.0.
+You should see `live-agent-review` with the path of the new file. A note that `description` and `tools` are not applied is expected. Checked with Live Agent Review 0.2.1.
 
 The next review uses it. **To go back** to the built-in reviewer, delete the file.
 
@@ -113,6 +113,12 @@ In this project:
 - Every new endpoint checks permissions.
 ```
 
+**Where should a rule go?**
+
+- How to write code in this project: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex. A Claude Code reviewer gets `CLAUDE.md` too.
+- What the reviewer checks first, or never reports: this file.
+- Project rules when Codex is the reviewer: this file. That reviewer does not see your project's `CLAUDE.md` or `AGENTS.md`. If you have a personal `~/.codex/AGENTS.md` or `AGENTS.override.md`, it gets that too.
+
 ## What we measured
 
 We have not shown that this checklist finds more than the built-in reviewer. Use it because you want this order of checks, not for a better score.
@@ -122,7 +128,7 @@ We have not shown that this checklist finds more than the built-in reviewer. Use
 | **Broken callers we planted outside the change**, an earlier version of the file | Claude Code found them in 5 of 6 reviews, Codex in 0 of 3 |
 | **Real recorded reviews with 7 known problems**, this version | The checklist found 2, the built-in reviewer 1. Both the same in two runs |
 
-One problem of difference can be chance. All reviews come from one TypeScript project and Live Agent Review 0.1.0. An AI judge compared the findings. Version 0.2.0 loads the file; its reviews with this checklist were not measured. [Method and all numbers](https://github.com/khodossss/live-agent-review-profile/blob/master/probe/README.md)
+One problem of difference can be chance. All reviews come from one TypeScript project and Live Agent Review 0.1.0. An AI judge compared the findings. Version 0.2.1 loads the file; its reviews with this checklist were not measured. [Method and all numbers](https://github.com/khodossss/live-agent-review-profile/blob/master/probe/README.md)
 
 ## Part of Live Agent Review
 
