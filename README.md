@@ -115,9 +115,9 @@ In this project:
 
 **Where should a rule go?**
 
-- How to write code in this project: `CLAUDE.md`. Your agent and a Claude Code reviewer both get it.
+- How to write code in this project: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex. A Claude Code reviewer gets `CLAUDE.md` too.
 - What the reviewer checks first, or never reports: this file.
-- Project rules when Codex is the reviewer: this file. That reviewer does not see your project's `CLAUDE.md` or `AGENTS.md`.
+- Project rules when Codex is the reviewer: this file. That reviewer does not see your project's `CLAUDE.md` or `AGENTS.md`. It does get your personal `~/.codex/AGENTS.md`.
 
 ## What we measured
 
